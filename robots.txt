@@ -41,4 +41,4 @@ User-agent: CCBot
 Allow: /
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 
-Sitemap: https://gleaming-forestgreen-squirrel-61.hostingersite.com/sitemap.xml
+Sitemap: https://obranorte.cl/sitemap.xml

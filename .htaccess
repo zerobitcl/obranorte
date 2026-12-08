@@ -109,8 +109,9 @@ AddType application/xml .xml
 </IfModule>
 
 # Headers de descubrimiento para agentes (HTML)
+# Tokens sin comillas: evita \" literales que rompen el parseo RFC 8288
 <IfModule mod_headers.c>
-  Header set Link "</.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"describedby\"; type=\"application/xml\"" "expr=%{CONTENT_TYPE} =~ m#text/html#i"
+  Header set Link "</.well-known/mcp/server-card.json>; rel=api-catalog; type=application/json, </.well-known/mcp/server-card.json>; rel=service-desc; type=application/json, </llms.txt>; rel=describedby; type=text/plain, </sitemap.xml>; rel=describedby; type=application/xml" "expr=%{CONTENT_TYPE} =~ m#text/html#i"
 </IfModule>
 
 # 404
