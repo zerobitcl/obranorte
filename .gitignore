@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+*.log
+.playwright-mcp/
+qa-*.png
+_*.js
+_*.mjs
+node_modules/

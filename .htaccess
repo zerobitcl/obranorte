@@ -1,0 +1,109 @@
+# Obra Norte — Apache / Hostinger
+# HTTPS + canonical sin www, URLs limpias, caché, seguridad, compresión
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Forzar HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Canonical sin www → https://obranorte.cl
+  RewriteCond %{HTTP_HOST} ^www\.obranorte\.cl$ [NC]
+  RewriteRule ^ https://obranorte.cl%{REQUEST_URI} [L,R=301]
+
+  # Redirecciones de comunas antiguas → hubs de cobertura
+  RewriteRule ^la-serena/?$ /cobertura/la-serena-coquimbo/ [R=301,L]
+  RewriteRule ^coquimbo/?$ /cobertura/la-serena-coquimbo/ [R=301,L]
+  RewriteRule ^vicuna/?$ /cobertura/la-serena-coquimbo/ [R=301,L]
+  RewriteRule ^ovalle/?$ /cobertura/ovalle/ [R=301,L]
+  RewriteRule ^illapel/?$ /cobertura/ovalle/ [R=301,L]
+  RewriteRule ^copiapo/?$ /cobertura/copiapo/ [R=301,L]
+  RewriteRule ^tierra-amarilla/?$ /cobertura/copiapo/ [R=301,L]
+  RewriteRule ^caldera/?$ /cobertura/vallenar-caldera/ [R=301,L]
+  RewriteRule ^vallenar/?$ /cobertura/vallenar-caldera/ [R=301,L]
+
+  # /pagina/index.html → /pagina/
+  RewriteCond %{THE_REQUEST} \s/+(.+/)?index\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # Cualquier .html visible → URL limpia sin extensión
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # Servir archivo .html si existe al pedir /ruta
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# Compresión
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/plain
+  AddOutputFilterByType BROTLI_COMPRESS text/html
+  AddOutputFilterByType BROTLI_COMPRESS text/css
+  AddOutputFilterByType BROTLI_COMPRESS text/javascript
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript
+  AddOutputFilterByType BROTLI_COMPRESS application/json
+  AddOutputFilterByType BROTLI_COMPRESS application/xml
+  AddOutputFilterByType BROTLI_COMPRESS image/svg+xml
+</IfModule>
+
+# Caché de estáticos
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 7 days"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|svg|jpg|jpeg|png|webp|woff2)$">
+    Header set Cache-Control "public, max-age=2592000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header always set X-XSS-Protection "0"
+</IfModule>
+
+# Charset
+AddDefaultCharset UTF-8
+
+# 404
+ErrorDocument 404 /404.html
+
+# Bloquear acceso a dotfiles sensibles (salvo .well-known)
+<IfModule mod_authz_core.c>
+  <FilesMatch "^\.(?!well-known)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
