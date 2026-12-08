@@ -1,0 +1,33 @@
+# Obra Norte
+
+> Constructora en el norte de Chile (Coquimbo y Atacama). Presupuesto referencial por formulario web. Sin WhatsApp.
+
+Obra Norte ejecuta construcción de casas, ampliaciones, reparación de techos, remodelaciones, quinchos y terrazas, radieres y cierres, y estructuras metálicas. Cobertura en La Serena–Coquimbo, Ovalle, Copiapó y Vallenar–Caldera.
+
+Canal de contacto: formulario en cada página → `contacto@obranorte.cl`.
+
+## Páginas principales
+
+- [Inicio](/): resumen de servicios y formulario de presupuesto
+- [Construcción de casas](/construccion-casas/): casas nuevas en Coquimbo y Atacama
+- [Ampliaciones de casas](/ampliaciones-casas/): ampliación residencial y habitaciones
+- [Reparación de techos](/reparacion-techos/): techumbres, filtraciones y mantención
+- [Remodelaciones](/remodelaciones/): remodelación interior y exterior
+- [Quinchos y terrazas](/quinchos-terrazas/): espacios exteriores
+- [Radieres y cierres](/radieres-cierres/): radier, muros y cierres perimetrales
+- [Estructuras metálicas](/estructuras-metalicas/): estructuras Metalcom y metálicas
+
+## Cobertura
+
+- [La Serena / Coquimbo](/cobertura/la-serena-coquimbo/)
+- [Ovalle](/cobertura/ovalle/)
+- [Copiapó](/cobertura/copiapo/)
+- [Vallenar / Caldera](/cobertura/vallenar-caldera/)
+
+## Para agentes
+
+- Sitemap: /sitemap.xml
+- robots.txt: /robots.txt (Content-Signal: search=yes, ai-input=yes, ai-train=no)
+- MCP Server Card: /.well-known/mcp/server-card.json
+- MCP endpoint: /mcp
+- WebMCP: herramienta `solicitar_presupuesto` en la home (formulario #form-contacto)

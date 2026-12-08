@@ -1,0 +1,29 @@
+{
+  "serverInfo": {
+    "name": "obranorte",
+    "version": "1.0.0",
+    "title": "Obra Norte"
+  },
+  "name": "obranorte",
+  "version": "1.0.0",
+  "description": "MCP de Obra Norte: solicitar presupuesto referencial de construcción en Coquimbo y Atacama (casas, ampliaciones, techos, remodelaciones y cobertura local).",
+  "url": "https://gleaming-forestgreen-squirrel-61.hostingersite.com/mcp",
+  "transport": {
+    "type": "streamable-http"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": false,
+    "prompts": false
+  },
+  "tools": [
+    {
+      "name": "solicitar_presupuesto",
+      "description": "Envía una solicitud de presupuesto referencial a Obra Norte (nombre, contacto, servicio o comuna y detalles opcionales)."
+    },
+    {
+      "name": "listar_servicios",
+      "description": "Lista los servicios y hubs de cobertura publicados en el sitio."
+    }
+  ]
+}

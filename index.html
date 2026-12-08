@@ -449,21 +449,29 @@
             </ul>
           </aside>
 
-          <form class="form" id="form-contacto" action="/contacto.php" method="post" novalidate>
+          <form
+            class="form"
+            id="form-contacto"
+            action="/contacto.php"
+            method="post"
+            novalidate
+            toolname="solicitar_presupuesto"
+            tooldescription="Solicita un presupuesto referencial a Obra Norte indicando nombre, teléfono o correo, servicio o comuna y detalles opcionales."
+          >
             <div class="form__row">
               <label for="nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="nombre" name="nombre" autocomplete="name" required maxlength="120" placeholder="Tu nombre">
+              <input type="text" id="nombre" name="nombre" autocomplete="name" required maxlength="120" placeholder="Tu nombre" toolparamdescription="Nombre del solicitante">
             </div>
 
             <div class="form__row">
               <label for="contacto-dato">Teléfono o correo <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="contacto-dato" name="contacto" autocomplete="tel" required maxlength="180" placeholder="Ej. +56 9 … o correo@dominio.cl" inputmode="email">
+              <input type="text" id="contacto-dato" name="contacto" autocomplete="tel" required maxlength="180" placeholder="Ej. +56 9 … o correo@dominio.cl" inputmode="email" toolparamdescription="Teléfono o correo de contacto">
               <p class="form__hint">Basta con uno válido: teléfono o email.</p>
             </div>
 
             <div class="form__row">
               <label for="servicio">Servicio / Comuna <span class="req" aria-hidden="true">*</span></label>
-              <select id="servicio" name="servicio" required>
+              <select id="servicio" name="servicio" required toolparamdescription="Slug de servicio o hub de cobertura">
                 <option value="">Selecciona una opción</option>
                 <optgroup label="Servicios">
                   <option value="construccion-casas">Construcción de casas</option>
@@ -489,7 +497,7 @@
 
             <div class="form__row">
               <label for="detalles">Detalles / m² aproximados <span class="form__hint" style="display:inline;font-weight:500">(opcional)</span></label>
-              <textarea id="detalles" name="detalles" maxlength="1000" placeholder="Ej. ampliación 40 m² en Coquimbo, terminaciones estándar"></textarea>
+              <textarea id="detalles" name="detalles" maxlength="1000" placeholder="Ej. ampliación 40 m² en Coquimbo, terminaciones estándar" toolparamdescription="Detalles del proyecto o m² aproximados (opcional)"></textarea>
             </div>
 
             <div class="hp-field" aria-hidden="true">

@@ -98,6 +98,21 @@ Options -Indexes
 # Charset
 AddDefaultCharset UTF-8
 
+# Tipos para agentes
+AddType text/plain .txt
+AddType application/json .json
+AddType application/xml .xml
+
+# MCP en /mcp → /mcp/index.php
+<IfModule mod_rewrite.c>
+  RewriteRule ^mcp/?$ /mcp/index.php [L]
+</IfModule>
+
+# Headers de descubrimiento para agentes (HTML)
+<IfModule mod_headers.c>
+  Header set Link "</.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"describedby\"; type=\"application/xml\"" "expr=%{CONTENT_TYPE} =~ m#text/html#i"
+</IfModule>
+
 # 404
 ErrorDocument 404 /404.html
 

@@ -280,12 +280,104 @@
     });
   }
 
+  function initWebMcp() {
+    var form = qs("#form-contacto");
+    var ctx =
+      (document.modelContext) ||
+      (navigator.modelContext) ||
+      null;
+    if (!ctx || typeof ctx.registerTool !== "function") return;
+
+    var inputSchema = {
+      type: "object",
+      properties: {
+        nombre: { type: "string", description: "Nombre del solicitante" },
+        contacto: {
+          type: "string",
+          description: "Teléfono o correo electrónico"
+        },
+        servicio: {
+          type: "string",
+          description: "Slug de servicio o comuna (select del formulario)"
+        },
+        detalles: {
+          type: "string",
+          description: "Detalles / m² aproximados (opcional)"
+        }
+      },
+      required: ["nombre", "contacto", "servicio"],
+      additionalProperties: false
+    };
+
+    try {
+      ctx.registerTool({
+        name: "solicitar_presupuesto",
+        description:
+          "Solicita un presupuesto referencial a Obra Norte vía el formulario web.",
+        inputSchema: inputSchema,
+        execute: function (args) {
+          return new Promise(function (resolve) {
+            var payload = {
+              nombre: (args && args.nombre) || "",
+              contacto: (args && args.contacto) || "",
+              servicio: (args && args.servicio) || "",
+              detalles: (args && args.detalles) || "",
+              empresa_web: ""
+            };
+            var endpoint =
+              (form && form.getAttribute("action")) || "/contacto.php";
+
+            fetch(endpoint, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json"
+              },
+              body: JSON.stringify(payload),
+              credentials: "same-origin"
+            })
+              .then(function (res) {
+                return res.json().then(function (data) {
+                  return { ok: res.ok, data: data };
+                });
+              })
+              .then(function (result) {
+                var msg =
+                  (result.data && result.data.message) ||
+                  (result.ok
+                    ? "Solicitud enviada."
+                    : "No se pudo enviar la solicitud.");
+                resolve({
+                  content: [{ type: "text", text: msg }],
+                  isError: !(result.ok && result.data && result.data.ok)
+                });
+              })
+              .catch(function () {
+                resolve({
+                  content: [
+                    {
+                      type: "text",
+                      text: "Error de conexión al enviar la solicitud."
+                    }
+                  ],
+                  isError: true
+                });
+              });
+          });
+        }
+      });
+    } catch (err) {
+      /* WebMCP no disponible o schema rechazado: el form annotated basta */
+    }
+  }
+
   function boot() {
     initNav();
     initFaq();
     initContactScroll();
     preloadService();
     initForm();
+    initWebMcp();
   }
 
   if (document.readyState === "loading") {
