@@ -313,7 +313,7 @@
       ctx.registerTool({
         name: "solicitar_presupuesto",
         description:
-          "Solicita un presupuesto referencial a Obra Norte vía el formulario web.",
+          "Solicita una evaluación técnica a Obra Norte vía el formulario web.",
         inputSchema: inputSchema,
         execute: function (args) {
           return new Promise(function (resolve) {

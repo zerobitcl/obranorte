@@ -65,7 +65,7 @@ function tool_list(): array
             ],
             [
                 'name' => 'solicitar_presupuesto',
-                'description' => 'Envía una solicitud de presupuesto referencial a contacto@obranorte.cl.',
+                'description' => 'Envía una solicitud de evaluación técnica a contacto@obranorte.cl.',
                 'inputSchema' => [
                     'type' => 'object',
                     'properties' => [
